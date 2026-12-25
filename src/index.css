@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #040504;
+    color: #dad6c5;
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    overflow: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Amiri", "Cairo", Georgia, serif;
+}
+
+.font-mono-ui {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle range input for horror options panel */
+input[type="range"].horror-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 160px;
+  height: 4px;
+  background: #243224;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].horror-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #dfc35d;
+  border: 1px solid #0b100b;
+  cursor: pointer;
+}
+
+input[type="range"].horror-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #dfc35d;
+  border: 1px solid #0b100b;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

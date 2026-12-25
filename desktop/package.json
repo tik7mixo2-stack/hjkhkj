@@ -1,0 +1,51 @@
+{
+  "name": "bad-parenting-2-desktop",
+  "productName": "Bad Parenting 2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bad Parenting 2: The Last Bedtime - Windows Desktop Edition",
+  "main": "main.cjs",
+  "scripts": {
+    "dist:win": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.badparenting2.lastbedtime",
+    "productName": "Bad Parenting 2",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "dist/**/*",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "BadParenting2-Portable-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "BadParenting2-Setup-${version}.exe"
+    }
+  }
+}

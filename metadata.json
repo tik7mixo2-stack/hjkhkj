@@ -1,0 +1,6 @@
+{
+  "name": "Bad Parenting 2: The Last Bedtime",
+  "description": "First-person 3D psychological horror game set in a late-1999 family apartment with interactive exploration, spatial audio, terrifying entities, and a 360-degree character preview studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

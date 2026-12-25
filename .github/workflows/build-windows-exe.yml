@@ -1,0 +1,48 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install web dependencies
+        run: npm install
+
+      - name: Build web game bundle
+        run: npm run build
+
+      - name: Copy built game files into desktop folder
+        shell: pwsh
+        run: |
+          if (Test-Path desktop/dist) { Remove-Item -Recurse -Force desktop/dist }
+          Copy-Item -Recurse -Force dist desktop/dist
+
+      - name: Install desktop packager dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Windows EXE (Portable & Installer)
+        working-directory: desktop
+        run: npx electron-builder --win portable nsis --x64 --publish never
+
+      - name: Upload Windows EXE files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bad-Parenting-2-Windows-EXE
+          path: desktop/release/*.exe
+          if-no-files-found: error
